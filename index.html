@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Syed Naveed Mohammed</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232443c4%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial,sans-serif%27 font-size=%2715%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27white%27%3ESN%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Syed Naveed Mohammed: software engineering, machine learning and low-level systems projects.">
+<meta property="og:title" content="Syed Naveed Mohammed">
+<meta property="og:description" content="Software engineering, machine learning and low-level systems projects.">
+<meta property="og:url" content="https://syednaveedm.github.io/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 1080px column; left-aligned hero, a featured project with its own diagrams, then filterable work, experience and skills. */
+:root {
+  --paper: #f1f3f6;
+  --surface: #ffffff;
+  --ink: #131925;
+  --muted: #586273;
+  --line: #d8dde5;
+  --accent: #2443c4;
+  --accent-soft: #e3e8fb;
+  --ok: #23845a;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0c1019; --surface: #141a26; --ink: #e6eaf1; --muted: #97a1b3;
+    --line: #262f40; --accent: #8199ff; --accent-soft: #1c2546; --ok: #4cc287;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0c1019; --surface: #141a26; --ink: #e6eaf1; --muted: #97a1b3;
+  --line: #262f40; --accent: #8199ff; --accent-soft: #1c2546; --ok: #4cc287;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 700; letter-spacing: -0.02em; }
+h3 { font-size: 1.22rem; font-weight: 700; letter-spacing: -0.01em; }
+p { margin: 0; }
+.eyebrow {
+  font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+}
+.mono { font-family: var(--mono); }
+
+/* top bar */
+.top {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 24px; padding-block: 22px; border-bottom: 1px solid var(--line);
+}
+.mark { font-family: var(--mono); font-size: 0.85rem; color: var(--ink); text-decoration: none; }
+.mark b { color: var(--accent); font-weight: 500; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.top nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
+.top nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { padding-block: clamp(48px, 8vw, 96px) clamp(40px, 6vw, 72px); display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr) 300px; align-items: end; }
+.hero h1 { font-size: clamp(2.7rem, 8vw, 5.6rem); font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; }
+.hero h1 span { display: block; color: var(--accent); }
+.hero .lede { margin-top: 28px; font-size: 1.15rem; max-width: 60ch; color: var(--ink); }
+.hero .sub { margin-top: 10px; color: var(--muted); }
+.links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 500 0.92rem var(--body); text-decoration: none; cursor: pointer;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn.primary:hover { color: var(--surface); filter: brightness(1.08); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.now { border-left: 2px solid var(--accent); padding-left: 18px; display: grid; gap: 14px; }
+.now dl { margin: 0; display: grid; gap: 12px; }
+.now dt { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.now dd { margin: 2px 0 0; font-size: 0.95rem; }
+
+section { padding-block: clamp(48px, 7vw, 80px); border-top: 1px solid var(--line); }
+.head { display: grid; gap: 10px; margin-bottom: 32px; max-width: 70ch; }
+.head p { color: var(--muted); }
+
+/* featured */
+.feature { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px; align-items: start; }
+.feature-copy { display: grid; gap: 20px; min-width: 0; }
+.feature-copy > p { max-width: 62ch; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.facts div { background: var(--surface); padding: 14px 16px; }
+.facts b { display: block; font-family: var(--display); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.facts span { color: var(--muted); font-size: 0.86rem; }
+.checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.checks li { padding-left: 22px; position: relative; }
+.checks li::before { content: ""; position: absolute; left: 2px; top: 0.62em; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: var(--mono); font-size: 0.74rem; padding: 3px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--ink); }
+
+figure { margin: 0; min-width: 0; }
+figcaption { margin-top: 12px; color: var(--muted); font-size: 0.88rem; max-width: 60ch; }
+.keys { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.keys svg { width: 100%; height: auto; display: block; color: var(--ink); }
+.k-box { fill: var(--paper); stroke: var(--line); stroke-width: 1; }
+.k-box.end { fill: var(--accent-soft); stroke: var(--accent); }
+.k-title { font: 600 13px var(--body); fill: var(--ink); }
+.k-sub { font: 400 11px var(--body); fill: var(--muted); }
+.k-edge { font: 400 11px var(--mono); fill: var(--accent); }
+.k-line { stroke: var(--muted); stroke-width: 1.3; }
+.k-head { fill: var(--muted); }
+
+/* pipeline */
+.pipe { margin-top: 48px; }
+.pipe-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 16px; }
+.pipe-head p { color: var(--muted); font-size: 0.92rem; }
+.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; position: relative; }
+.stage { position: relative; padding: 34px 10px 0 0; min-width: 0; }
+.stage::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--line); }
+.stage:last-child::before { right: auto; width: 12px; }
+.dot { position: absolute; left: 0; top: 5px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ok); }
+.stage.release .dot { border-color: var(--accent); background: var(--accent); }
+.stage b { display: block; font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
+.stage span { display: block; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-top: 4px; line-height: 1.45; word-break: break-word; }
+.stage .gate { color: var(--ok); }
+@media (prefers-reduced-motion: no-preference) {
+  .stage .dot { animation: pass 8s infinite; }
+  .stage:nth-child(1) .dot { animation-delay: 0s; }
+  .stage:nth-child(2) .dot { animation-delay: .5s; }
+  .stage:nth-child(3) .dot { animation-delay: 1s; }
+  .stage:nth-child(4) .dot { animation-delay: 1.5s; }
+  .stage:nth-child(5) .dot { animation-delay: 2s; }
+  .stage:nth-child(6) .dot { animation-delay: 2.5s; }
+  .stage:nth-child(7) .dot { animation-delay: 3s; }
+  .stage:nth-child(8) .dot { animation-delay: 3.5s; }
+  @keyframes pass {
+    0%, 8% { box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+    3% { box-shadow: 0 0 0 6px var(--accent-soft); transform: scale(1.25); }
+    100% { box-shadow: 0 0 0 0 transparent; transform: scale(1); }
+  }
+}
+.vault { margin-top: 28px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; padding: 16px 18px; border: 1px dashed var(--line); border-radius: 10px; font-size: 0.92rem; }
+.vault .eyebrow { padding-top: 2px; }
+
+/* work grid */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.chip {
+  font: 500 0.86rem var(--body); padding: 6px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+}
+.chip:hover { color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip .n { font-family: var(--mono); font-size: 0.74rem; opacity: 0.7; margin-left: 4px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px;
+  display: flex; flex-direction: column; gap: 12px; min-width: 0;
+}
+.card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.card .area { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.card .when { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
+.card ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.94rem; }
+.card ul li::marker { color: var(--muted); }
+.card .foot { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-top: 6px; }
+.card .foot a { font-size: 0.88rem; font-weight: 500; white-space: nowrap; }
+.card .note { font-size: 0.82rem; color: var(--muted); }
+
+/* experience */
+.xp { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+.xp + .xp { margin-top: 40px; padding-top: 40px; border-top: 1px dashed var(--line); }
+.xp .meta { display: grid; gap: 4px; align-content: start; }
+.xp .meta .when { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+.xp .body { display: grid; gap: 14px; min-width: 0; }
+.xp .role { color: var(--muted); }
+.metrics { display: flex; flex-wrap: wrap; gap: 28px; }
+.metrics div b { display: block; font-family: var(--display); font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.metrics div span { font-size: 0.84rem; color: var(--muted); }
+
+/* skills */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+.skills h3 { font-size: 0.78rem; font-family: var(--mono); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 10px; }
+.skills p { font-size: 0.97rem; }
+
+/* education */
+.edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.edu .card p { font-size: 0.95rem; }
+.course { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* contact */
+.contact { display: grid; gap: 20px; }
+.contact h2 { font-size: clamp(2rem, 5vw, 3.2rem); max-width: 18ch; }
+.mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.mail { font-family: var(--mono); font-size: 1rem; user-select: all; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+footer { padding-block: 28px 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+@media (max-width: 900px) {
+  .hero, .feature { grid-template-columns: minmax(0, 1fr); }
+  .now { max-width: 520px; }
+  .stages { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 22px; }
+  .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .grid, .edu, .skills, .xp { grid-template-columns: minmax(0, 1fr); }
+  .xp { gap: 12px; }
+  .stages { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+  .stage { padding: 0 0 18px 30px; }
+  .stage::before { left: 6px; right: auto; top: 14px; bottom: 0; width: 2px; height: auto; }
+  .stage:last-child::before { display: none; }
+  .dot { top: 3px; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .vault { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="#top" id="top">syed<b>.</b>naveed</a>
+    <nav aria-label="Sections">
+      <a href="#featured">Featured</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Syed Naveed <span>Mohammed</span></h1>
+      <p class="lede">I'm a software engineer who works at three layers: backend services in Java and Spring Boot, machine learning models in PyTorch, and low-level C, from encrypted filesystems to Linux kernel drivers. I test, scan and ship that work through CI/CD pipelines.</p>
+      <p class="sub">Integrated MTech in Computer Science, IIIT Bangalore · Bengaluru, India</p>
+      <div class="links">
+        <a class="btn primary" href="https://github.com/SyedNaveedM" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/syed-naveed-mohammed-362a54295/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15Zm4.94 12.24V6.17H2.54v7.22h2.4ZM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.32 1.25h.02Zm4.9 8.21V9.36c0-.22.02-.43.08-.59.18-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.64v3.86h2.4V9.25c0-2.22-1.18-3.25-2.77-3.25-1.28 0-1.85.7-2.17 1.2v.02h-.01l.01-.02V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4Z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="#contact">Email</a>
+      </div>
+    </div>
+    <aside class="now" aria-label="Roles I'm open to">
+      <p class="eyebrow">Open to roles in</p>
+      <dl>
+        <div><dt>Software engineering</dt><dd>REST APIs, real-time apps and distributed storage in Java and Spring Boot</dd></div>
+        <div><dt>Machine learning</dt><dd>PyTorch models for offline RL, NLP and geospatial prediction</dd></div>
+        <div><dt>Low-level &amp; systems</dt><dd>C on Linux: filesystems, kernel drivers, sockets and threads</dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <section id="featured" aria-labelledby="featured-title">
+    <div class="head">
+      <p class="eyebrow">Featured project · Low-level C + DevSecOps · 2026</p>
+      <h2 id="featured-title">Encrypted FUSE Filesystem</h2>
+      <p>A user-space filesystem in C where every byte written is encrypted before it touches the disk. It started as a single-user AES-256-CBC filesystem and grew into a multi-user system with authenticated encryption, a web app and a security pipeline around it.</p>
+    </div>
+
+    <div class="feature">
+      <div class="feature-copy">
+        <div class="facts">
+          <div><b>AES-256-GCM</b><span>in 4 KiB chunks, so tampering is detected on read</span></div>
+          <div><b>600,000</b><span>PBKDF2 iterations to derive the unlocking key</span></div>
+          <div><b>100 + 33</b><span>C unit checks and web tests, plus security tests T1–T12</span></div>
+          <div><b>0 bytes</b><span>of plaintext written to the backing store</span></div>
+        </div>
+        <ul class="checks">
+          <li>Users register their own accounts and each gets a private folder that no other account can list or open.</li>
+          <li>The same account works from the <span class="mono">./encfs</span> CLI and a Flask web app, with both views always in sync.</li>
+          <li>Drop-box sharing: send a file into another user's inbox without being able to read anything else of theirs.</li>
+          <li>Version history with side-by-side diffs, and a JSON audit trail of logins, writes, shares and integrity failures.</li>
+          <li>Hardened build (<span class="mono">-Werror</span>, stack protector, FORTIFY, PIE, full RELRO), keys kept out of swap and wiped after use.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">C</span><span class="tag">FUSE3</span><span class="tag">OpenSSL</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">Jenkins</span><span class="tag">HashiCorp Vault</span>
+        </div>
+        <div><a href="https://github.com/SyedNaveedM/Encrypted_Filesystem" target="_blank" rel="noopener">View the repository on GitHub →</a></div>
+      </div>
+
+      <figure class="keys">
+        <svg viewBox="0 0 460 462" role="img" aria-label="Key hierarchy: the master passphrase derives a key-encryption key, which unwraps a random master key; HKDF derives a key per account and then per file, and each file is encrypted in 4 KiB AES-256-GCM chunks.">
+          <defs>
+            <marker id="kh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="k-head" d="M0 0 L10 5 L0 10 Z"/>
+            </marker>
+          </defs>
+          <rect class="k-box" x="8" y="8" width="220" height="46" rx="8"/>
+          <text class="k-title" x="22" y="28">Master passphrase</text>
+          <text class="k-sub" x="22" y="44">typed at start, or read from Vault</text>
+          <line class="k-line" x1="40" y1="54" x2="40" y2="86" marker-end="url(#kh)"/>
+          <text class="k-edge" x="54" y="74">PBKDF2-SHA256 · 600k iters · salt</text>
+
+          <rect class="k-box" x="8" y="88" width="220" height="46" rx="8"/>
+          <text class="k-title" x="22" y="108">Key-encryption key</text>
+          <text class="k-sub" x="22" y="124">derived each time, never stored</text>
+          <line class="k-line" x1="40" y1="134" x2="40" y2="166" marker-end="url(#kh)"/>
+          <text class="k-edge" x="54" y="154">AES-256-GCM unwrap</text>
+
+          <rect class="k-box" x="8" y="168" width="220" height="46" rx="8"/>
+          <text class="k-title" x="22" y="188">Master key</text>
+          <text class="k-sub" x="22" y="204">random 32 bytes, stored wrapped</text>
+          <line class="k-line" x1="40" y1="214" x2="40" y2="246" marker-end="url(#kh)"/>
+          <text class="k-edge" x="54" y="234">HKDF per account</text>
+
+          <rect class="k-box" x="8" y="248" width="220" height="46" rx="8"/>
+          <text class="k-title" x="22" y="268">Account key</text>
+          <text class="k-sub" x="22" y="284">one per registered user</text>
+          <line class="k-line" x1="40" y1="294" x2="40" y2="326" marker-end="url(#kh)"/>
+          <text class="k-edge" x="54" y="314">HKDF + 16-byte salt per file</text>
+
+          <rect class="k-box" x="8" y="328" width="220" height="46" rx="8"/>
+          <text class="k-title" x="22" y="348">File key</text>
+          <text class="k-sub" x="22" y="364">one per file</text>
+          <line class="k-line" x1="40" y1="374" x2="40" y2="406" marker-end="url(#kh)"/>
+          <text class="k-edge" x="54" y="394">AES-256-GCM, fresh nonce per chunk</text>
+
+          <rect class="k-box end" x="8" y="408" width="220" height="46" rx="8"/>
+          <text class="k-title" x="22" y="428">Ciphertext on disk</text>
+          <text class="k-sub" x="22" y="444">4 KiB chunks, each with a GCM tag</text>
+
+          <text class="k-sub" x="300" y="191">changing the passphrase</text>
+          <text class="k-sub" x="300" y="206">re-wraps only this key;</text>
+          <text class="k-sub" x="300" y="221">no file data is rewritten</text>
+          <line class="k-line" x1="292" y1="200" x2="236" y2="191" marker-end="url(#kh)"/>
+        </svg>
+        <figcaption>How a file's key is derived. A wrong passphrase fails the GCM tag at the unwrap step, so nothing mounts; a modified byte on disk fails its chunk's tag and the read returns an I/O error.</figcaption>
+      </figure>
+    </div>
+
+    <div class="pipe">
+      <div class="pipe-head">
+        <h3>The DevSecOps pipeline</h3>
+        <p>Jenkins runs on every push. Each security stage is a blocking gate.</p>
+      </div>
+      <ol class="stages" aria-label="Jenkins pipeline stages, in order">
+        <li class="stage"><i class="dot" aria-hidden="true"></i><b>Push</b><span>GitHub webhook</span></li>
+        <li class="stage"><i class="dot" aria-hidden="true"></i><b>Secret scan</b><span>gitleaks, full history + pre-commit</span></li>
+        <li class="stage"><i class="dot" aria-hidden="true"></i><b>Static analysis</b><span>cppcheck, flawfinder, bandit</span></li>
+        <li class="stage"><i class="dot" aria-hidden="true"></i><b>Dependencies</b><span>pip-audit, Trivy</span></li>
+        <li class="stage"><i class="dot" aria-hidden="true"></i><b>Lint</b><span>hadolint, shellcheck</span></li>
+        <li class="stage"><i class="dot" aria-hidden="true"></i><b>Tests</b><span>unit, web, security T1–T12</span></li>
+        <li class="stage"><i class="dot" aria-hidden="true"></i><b>Image</b><span>Trivy image scan, syft SBOM</span></li>
+        <li class="stage release"><i class="dot" aria-hidden="true"></i><b>Release</b><span>Docker Hub, tagged by build number</span></li>
+      </ol>
+      <div class="vault">
+        <p class="eyebrow">Secrets</p>
+        <p>In containers the master passphrase is fetched from HashiCorp Vault at start-up. It never appears in Git, command-line arguments or environment variables, and Docker Hub credentials live only in the Jenkins credential store.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="work-title">
+    <div class="head">
+      <p class="eyebrow">Projects</p>
+      <h2 id="work-title">More things I've built</h2>
+      <p>Backend services, ML models, low-level C, and the pipelines that ship them. Filter by area.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter projects by area">
+      <button class="chip" type="button" id="f-all" data-filter="all" aria-pressed="true">All<span class="n">10</span></button>
+      <button class="chip" type="button" id="f-backend" data-filter="backend" aria-pressed="false">Software engineering<span class="n">4</span></button>
+      <button class="chip" type="button" id="f-ml" data-filter="ml" aria-pressed="false">Machine learning<span class="n">2</span></button>
+      <button class="chip" type="button" id="f-systems" data-filter="systems" aria-pressed="false">Low-level &amp; systems<span class="n">3</span></button>
+      <button class="chip" type="button" id="f-devops" data-filter="devops" aria-pressed="false">DevOps<span class="n">4</span></button>
+    </div>
+
+    <div class="grid" id="projects">
+      <article class="card" data-area="devops backend">
+        <div class="card-top"><span class="area">DevOps · Distributed systems</span><span class="when">2026</span></div>
+        <h3>Distributed Object Storage</h3>
+        <ul>
+          <li>One controller and four worker nodes in Docker Compose. Objects are split into 1 MiB chunks, each stored on two distinct workers.</li>
+          <li>Survives a corrupted chunk copy, a worker restart and a controller restart; named volumes keep data across container restarts.</li>
+          <li>Scripted demo verifies SHA-256 round trips, replication, recovery and pending deletion end to end.</li>
+        </ul>
+        <div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot</span><span class="tag">Docker Compose</span></div>
+        <div class="foot"><span class="note">Cloud Computing course, with Pragya Rai</span><a href="https://github.com/SyedNaveedM/Cloud_Computing_Final_Project" target="_blank" rel="noopener">Code →</a></div>
+      </article>
+
+      <article class="card" data-area="devops backend">
+        <div class="card-top"><span class="area">Backend · CI/CD</span><span class="when">2026</span></div>
+        <h3>Calculator API with a CI/CD pipeline</h3>
+        <ul>
+          <li>Spring Boot REST API built and tested with Maven, JUnit 5 and Spring MVC tests.</li>
+          <li>A GitHub webhook triggers Jenkins, which tests, builds the images and pushes them to Docker Hub with build-number and latest tags.</li>
+          <li>Runs behind an Nginx reverse proxy through Docker Compose.</li>
+        </ul>
+        <div class="tags"><span class="tag">Jenkins</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">Maven</span></div>
+        <div class="foot"><span class="note">Software Production Engineering</span><a href="https://github.com/SyedNaveedM/SPE_Mini_Project" target="_blank" rel="noopener">Code →</a></div>
+      </article>
+
+      <article class="card" data-area="backend devops">
+        <div class="card-top"><span class="area">Software engineering · Full stack</span><span class="when">Feb–Apr 2026</span></div>
+        <h3>DevCollab</h3>
+        <ul>
+          <li>Developer collaboration platform with Kanban boards and WebSocket sync; task updates reach other users in under 200 ms.</li>
+          <li>15+ REST endpoints on Spring Boot 3.2 with JWT access and refresh tokens, and owner/member roles checked per project.</li>
+          <li>Layered backend on Spring Data JPA and PostgreSQL, a React front end, and Gemini-powered task suggestions. Ships with Docker Compose.</li>
+        </ul>
+        <div class="tags"><span class="tag">Spring Boot</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">WebSockets</span></div>
+        <div class="foot"><span class="note"></span><a href="https://github.com/SyedNaveedM/DevCollab" target="_blank" rel="noopener">Code →</a></div>
+      </article>
+
+      <article class="card" data-area="ml">
+        <div class="card-top"><span class="area">Machine learning · NLP</span><span class="when">2026</span></div>
+        <h3>ArguMind</h3>
+        <ul>
+          <li>Multi-task NLP pipeline that extracts 5 structured components from raw debate text across 1,000+ annotated samples.</li>
+          <li>Token-level NER with BIO tagging and contextual attention pooling in a single forward pass, cutting inference cost by 40%.</li>
+          <li>90%+ average accuracy on four classification tasks and 93% F1 on entity extraction.</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span></div>
+        <div class="foot"><span class="note">Team project</span><a href="https://github.com/IbrahimMI124/DebateJudge" target="_blank" rel="noopener">Code →</a></div>
+      </article>
+
+      <article class="card" data-area="ml">
+        <div class="card-top"><span class="area">Machine learning · Geospatial</span><span class="when">Jan–Mar 2026</span></div>
+        <h3>UrbanGrowth</h3>
+        <ul>
+          <li>Models Bangalore's land use and land cover change from multi-temporal 30 m Landsat imagery, spatial drivers and socio-environmental data.</li>
+          <li>41-dimensional features from satellite indices and multi-scale neighbourhood class proportions, trained on 400,000 balanced pixel samples.</li>
+          <li>Compared MLP, Random Forest and XGBoost, raising accuracy from 61.2% to 68.72% with tuning.</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">XGBoost</span><span class="tag">PyTorch</span></div>
+        <div class="foot"><span class="note"></span><span class="note"></span></div>
+      </article>
+
+      <article class="card" data-area="backend">
+        <div class="card-top"><span class="area">Data engineering</span><span class="when">Dec 2025–Jan 2026</span></div>
+        <h3>DataFlowX</h3>
+        <ul>
+          <li>Modular ETL framework for web server logs, running 3.46M+ records through MongoDB, Hive, Pig and Hadoop MapReduce pipelines.</li>
+          <li>Streams logs in fixed-size batches to keep memory bounded, and isolates malformed records for audit.</li>
+          <li>Central PostgreSQL reporting benchmarks the four backends; MapReduce was fastest at 38.2 s.</li>
+        </ul>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Hadoop</span><span class="tag">Hive</span><span class="tag">MongoDB</span></div>
+        <div class="foot"><span class="note">Team project</span><a href="https://github.com/Ayush-Mishra-0018/Multi_Pipeline_ETL_Framework_NOSQL_PROJECT" target="_blank" rel="noopener">Code →</a></div>
+      </article>
+
+      <article class="card" data-area="systems">
+        <div class="card-top"><span class="area">Low-level · Linux kernel</span><span class="when">2026</span></div>
+        <h3>Linux Device Drivers</h3>
+        <ul>
+          <li>Character device drivers written as loadable kernel modules, following <i>Linux Device Drivers</i>.</li>
+          <li>A SCULL-style driver covering device registration, file-operation callbacks and character-device I/O.</li>
+          <li>Blocking and non-blocking I/O, and how drivers expose kernel functionality through device files.</li>
+        </ul>
+        <div class="tags"><span class="tag">C</span><span class="tag">Linux kernel</span></div>
+        <div class="foot"><span class="note"></span><a href="https://github.com/SyedNaveedM/Device_Driver_RE" target="_blank" rel="noopener">Code →</a></div>
+      </article>
+
+      <article class="card" data-area="systems">
+        <div class="card-top"><span class="area">Low-level · Networking</span></div>
+        <h3>CourseRegX</h3>
+        <ul>
+          <li>Multi-user course registration server in C for admins, faculty and students over TCP sockets.</li>
+          <li>One pthread per client, with binary semaphores guarding shared record files.</li>
+          <li>Atomic writes through temporary files and rename, so concurrent enrolments never corrupt data.</li>
+        </ul>
+        <div class="tags"><span class="tag">C</span><span class="tag">Sockets</span><span class="tag">pthreads</span></div>
+        <div class="foot"><span class="note">Operating Systems course</span><a href="https://github.com/SyedNaveedM/CourseRegX" target="_blank" rel="noopener">Code →</a></div>
+      </article>
+
+      <article class="card" data-area="systems">
+        <div class="card-top"><span class="area">Low-level · Architecture</span></div>
+        <h3>Processor Design</h3>
+        <ul>
+          <li>Simulators for the IAS and MIPS processors that run machine code assembled from hand-written programs.</li>
+          <li>Models the fetch–decode–execute cycle and produces the program's expected output.</li>
+        </ul>
+        <div class="tags"><span class="tag">Python</span><span class="tag">MIPS</span></div>
+        <div class="foot"><span class="note"></span><a href="https://github.com/SyedNaveedM/Processor_Design" target="_blank" rel="noopener">Code →</a></div>
+      </article>
+
+      <article class="card" data-area="devops">
+        <div class="card-top"><span class="area">DevOps · Containers</span></div>
+        <h3>CI/CD Lab</h3>
+        <ul>
+          <li>A Java to-do CLI app packaged as a Docker image and published to Docker Hub through a CI pipeline.</li>
+        </ul>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Docker</span></div>
+        <div class="foot"><a href="https://hub.docker.com/repository/docker/naveed938/todo-cli-app" target="_blank" rel="noopener">Docker Hub →</a><a href="https://github.com/SyedNaveedM/CICD_Lab" target="_blank" rel="noopener">Code →</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience" aria-labelledby="xp-title">
+    <div class="head">
+      <p class="eyebrow">Experience</p>
+      <h2 id="xp-title">Research and teaching</h2>
+    </div>
+
+    <div class="xp">
+      <div class="meta">
+        <h3>Stochastic Control Lab</h3>
+        <span class="role">Summer intern · IIIT Bangalore</span>
+        <span class="when">May 2025 – present</span>
+      </div>
+      <div class="body">
+        <p><b>Lunar Lander with a Decision Transformer.</b> I trained an optimized Decision Transformer for Gymnasium's LunarLander-v3 using offline reinforcement learning on 10,000+ pre-collected trajectories, treating control as sequence modelling conditioned on a target return. Mixed precision, gradient clipping, learning-rate scheduling and early stopping sped up convergence by more than 30%.</p>
+        <div class="metrics" aria-label="Results over 100 evaluation episodes">
+          <div><b>99%</b><span>landings with return ≥ 200</span></div>
+          <div><b>283.76</b><span>mean return, ± 27.64</span></div>
+          <div><b>322.04</b><span>best episode return</span></div>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Gymnasium</span><span class="tag">Offline RL</span></div>
+        <p><a href="https://github.com/SyedNaveedM/Lunar_Lander_DT" target="_blank" rel="noopener">Lunar Lander code →</a> &nbsp; <a href="https://github.com/SyedNaveedM/Decision_Transformer_PE" target="_blank" rel="noopener">Decision Transformer experiments →</a></p>
+      </div>
+    </div>
+
+    <div class="xp">
+      <div class="meta">
+        <h3>Teaching Assistant</h3>
+        <span class="role">Programming in C · IIIT Bangalore</span>
+        <span class="when">Aug – Dec 2025</span>
+      </div>
+      <div class="body">
+        <p>Ran weekly lab sessions for 60+ students, helped them work through problems hands-on, and evaluated quizzes, mid-semester and end-semester exams.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <div class="head">
+      <p class="eyebrow">Toolbox</p>
+      <h2 id="skills-title">Skills</h2>
+    </div>
+    <div class="skills">
+      <div><h3>Languages</h3><p>C, C++, Python, Java, SQL</p></div>
+      <div><h3>Software engineering</h3><p>Spring Boot, REST APIs, JWT, WebSockets, React, Flask, OOP, data structures &amp; algorithms</p></div>
+      <div><h3>Machine learning</h3><p>PyTorch, scikit-learn, XGBoost, NumPy, Pandas, Gymnasium</p></div>
+      <div><h3>Low-level &amp; systems</h3><p>Linux, FUSE3, OpenSSL, character device drivers, sockets, pthreads, IPC, file systems</p></div>
+      <div><h3>DevOps &amp; security</h3><p>Jenkins, Docker, Docker Compose, Nginx, HashiCorp Vault, Trivy, gitleaks, cppcheck, syft, Git</p></div>
+      <div><h3>Data</h3><p>PostgreSQL, MongoDB, Hadoop, Hive, Pig</p></div>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="edu-title">
+    <div class="head">
+      <p class="eyebrow">Education</p>
+      <h2 id="edu-title">IIIT Bangalore</h2>
+    </div>
+    <div class="edu">
+      <div class="card">
+        <div class="card-top"><span class="area">Integrated MTech · CSE</span><span class="when">Aug 2023 – present</span></div>
+        <h3>International Institute of Information Technology Bangalore</h3>
+        <p>CGPA <b class="mono">3.43 / 4.00</b></p>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="area">Coursework</span></div>
+        <div class="course">
+          <span class="tag">Operating Systems</span><span class="tag">Computer Networks</span><span class="tag">Data Structures &amp; Algorithms</span><span class="tag">Database Management</span><span class="tag">NoSQL Systems</span><span class="tag">Machine Learning</span><span class="tag">Software Production Engineering</span><span class="tag">Cloud Computing</span><span class="tag">Optimization</span><span class="tag">Probability &amp; Statistics</span><span class="tag">Linear Algebra</span><span class="tag">OOP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="contact">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title">Open to software engineering, ML and low-level roles.</h2>
+      <div class="mailrow">
+        <span class="mail" id="mail">syednaveedmohammed@gmail.com</span>
+        <button class="btn" type="button" id="copy">Copy email</button>
+      </div>
+      <div class="links">
+        <a class="btn" href="https://github.com/SyedNaveedM" target="_blank" rel="noopener">github.com/SyedNaveedM</a>
+        <a class="btn" href="https://www.linkedin.com/in/syed-naveed-mohammed-362a54295/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Syed Naveed Mohammed · Bengaluru</span>
+    <span class="mono">Updated December 2026</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#projects .card');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-filter');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      cards.forEach(function (card) {
+        var areas = card.getAttribute('data-area').split(' ');
+        card.hidden = !(f === 'all' || areas.indexOf(f) !== -1);
+      });
+    });
+  });
+
+  var copy = document.getElementById('copy');
+  var mail = document.getElementById('mail');
+  copy.addEventListener('click', function () {
+    var text = mail.textContent.trim();
+    function done() { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy email'; }, 1800); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(mail);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      copy.textContent = 'Selected, press Ctrl+C';
+    }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
